@@ -205,6 +205,21 @@ const CountdownPage = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      {/* Popunder Notice Popup */}
+      {showPopunderNotice && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm" data-testid="popunder-notice">
+          <div className="bg-card border border-primary/50 rounded-xl p-8 max-w-md mx-4 text-center neon-glow animate-pulse">
+            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+              <ExternalLink className="w-8 h-8 text-primary" />
+            </div>
+            <h2 className="text-xl font-bold text-foreground mb-2">Ad Opening...</h2>
+            <p className="text-muted-foreground">
+              A sponsored page is opening in a new window. Please check your popup blocker if you don't see it.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <header className="glass py-4 px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
