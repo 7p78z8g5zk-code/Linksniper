@@ -149,8 +149,12 @@ const CountdownPage = () => {
         // After 5 seconds (countdown = 10), trigger popunder
         if (newValue === 10 && !popunderTriggered) {
           setPopunderTriggered(true);
+          setShowPopunderNotice(true);
           triggerPopunder();
           console.log('Popunder triggered at 5 seconds');
+          
+          // Hide notice after 3 seconds
+          setTimeout(() => setShowPopunderNotice(false), 3000);
         }
         
         if (newValue <= 0) {
