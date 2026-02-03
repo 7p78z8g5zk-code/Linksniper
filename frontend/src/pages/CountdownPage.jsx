@@ -226,16 +226,71 @@ const CountdownPage = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Popunder Notice Popup */}
+      {/* Popunder Notice Popup - Shows for 3 seconds */}
       {showPopunderNotice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm" data-testid="popunder-notice">
           <div className="bg-card border border-primary/50 rounded-xl p-8 max-w-md mx-4 text-center neon-glow animate-pulse">
             <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
               <ExternalLink className="w-8 h-8 text-primary" />
             </div>
-            <h2 className="text-xl font-bold text-foreground mb-2">Ad Opening...</h2>
+            <h2 className="text-xl font-bold text-foreground mb-2">Ad Loading...</h2>
             <p className="text-muted-foreground">
-              A sponsored page is opening in a new window. Please check your popup blocker if you don't see it.
+              Please wait while we load sponsored content.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Interstitial Ad Overlay - Shows for 7 seconds after notice */}
+      {showInterstitialAd && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-black/95" data-testid="interstitial-ad">
+          {/* Top bar with countdown */}
+          <div className="flex items-center justify-between p-4 bg-gradient-to-b from-black to-transparent">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+                <Link2 className="w-4 h-4 text-primary" />
+              </div>
+              <span className="font-bold text-foreground">ShortNWait</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-muted-foreground">Ad closes in</span>
+              <div className="w-10 h-10 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center neon-glow">
+                <span className="text-lg font-bold text-primary">{interstitialCountdown}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Main Ad Content Area */}
+          <div className="flex-1 flex flex-col items-center justify-center p-6 overflow-auto">
+            <div className="w-full max-w-4xl space-y-6">
+              {/* Banner Ad */}
+              <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto bg-muted/20 rounded-lg flex items-center justify-center">
+                <BannerAdContainer />
+              </div>
+
+              {/* Sponsored Content Label */}
+              <div className="text-center">
+                <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
+                  ⭐ Sponsored Content
+                </span>
+              </div>
+
+              {/* Native Ad */}
+              <div className="bg-card/50 border border-border rounded-xl p-6">
+                <NativeAdContainer />
+              </div>
+
+              {/* Additional Banner */}
+              <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto bg-muted/20 rounded-lg flex items-center justify-center">
+                <BannerAdContainer />
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom info */}
+          <div className="p-4 text-center border-t border-border/30">
+            <p className="text-sm text-muted-foreground">
+              You will be redirected to your destination after viewing this ad
             </p>
           </div>
         </div>
