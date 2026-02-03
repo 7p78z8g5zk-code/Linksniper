@@ -68,7 +68,7 @@ const NativeAdContainer = () => {
   );
 };
 
-// Popunder Ad Injector
+// Popunder Ad Injector - triggers on user interaction after 5 seconds
 const injectPopunderAd = () => {
   // Only inject once
   if (document.getElementById('adsterra-popunder')) return;
@@ -78,6 +78,24 @@ const injectPopunderAd = () => {
   script.src = 'https://pl28621835.effectivegatecpm.com/b6/3e/45/b63e45dc0123b370f274a67855e4402d.js';
   script.async = true;
   document.body.appendChild(script);
+  
+  console.log('Popunder ad script injected');
+};
+
+// Force trigger popunder with simulated click
+const triggerPopunder = () => {
+  // Inject script first
+  injectPopunderAd();
+  
+  // Create and trigger a click event to activate popunder
+  setTimeout(() => {
+    const clickEvent = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      view: window
+    });
+    document.body.dispatchEvent(clickEvent);
+  }, 100);
 };
 
 const CountdownPage = () => {
