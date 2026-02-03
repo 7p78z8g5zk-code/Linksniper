@@ -329,9 +329,9 @@ const CountdownPage = () => {
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center p-6">
         <div className="max-w-2xl w-full space-y-8">
-          {/* Banner Ad (seconds 1-5) */}
-          {showBannerAds && countdown > 10 && (
-            <BannerAdContainer />
+          {/* Banner Ad (first 5 seconds) */}
+          {showBannerAds && countdown > 18 && (
+            <BannerAdContainer adId="main-top" />
           )}
 
           {/* Countdown Box with Tracing Beam Effect */}
@@ -386,12 +386,12 @@ const CountdownPage = () => {
             </CardContent>
           </Card>
 
-          {/* Native Ads (always visible) */}
-          <NativeAdContainer />
+          {/* Native Ads (always visible in first phase) */}
+          <NativeAdContainer adId="main-native" />
 
           {/* Additional Banner Ad */}
-          {countdown <= 18 && (
-            <BannerAdContainer />
+          {countdown <= 20 && countdown > 18 && (
+            <BannerAdContainer adId="main-bottom" />
           )}
         </div>
       </main>
