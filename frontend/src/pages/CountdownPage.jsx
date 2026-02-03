@@ -8,13 +8,14 @@ import { Link2, Shield, AlertCircle, ExternalLink } from 'lucide-react';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-// Ad Container Component
-const BannerAdContainer = () => {
+// Banner Ad Container - Each instance gets unique ID
+const BannerAdContainer = ({ adId }) => {
   const adRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
   
   useEffect(() => {
-    // Inject Adsterra Banner Ad
-    if (adRef.current) {
+    if (adRef.current && !loaded) {
+      setLoaded(true);
       const script1 = document.createElement('script');
       script1.innerHTML = `
         atOptions = {
@@ -32,38 +33,41 @@ const BannerAdContainer = () => {
       script2.async = true;
       adRef.current.appendChild(script2);
     }
-  }, []);
+  }, [loaded]);
 
   return (
-    <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto" data-testid="banner-ad">
+    <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto" data-testid={`banner-ad-${adId}`}>
       <div ref={adRef} className="flex items-center justify-center min-h-[90px]" />
     </div>
   );
 };
 
 // Native Ad Container
-const NativeAdContainer = () => {
+const NativeAdContainer = ({ adId }) => {
   const adRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+  const containerId = `container-native-${adId}`;
   
   useEffect(() => {
-    // Inject Adsterra Native Ad
-    if (adRef.current && !adRef.current.hasChildNodes()) {
+    if (adRef.current && !loaded) {
+      setLoaded(true);
+      
+      const container = document.createElement('div');
+      container.id = 'container-de33dc9e764c5b7be38e429df6054568';
+      adRef.current.appendChild(container);
+      
       const script = document.createElement('script');
       script.src = 'https://pl28598294.effectivegatecpm.com/de33dc9e764c5b7be38e429df6054568/invoke.js';
       script.async = true;
       script.setAttribute('data-cfasync', 'false');
       adRef.current.appendChild(script);
-      
-      const container = document.createElement('div');
-      container.id = 'container-de33dc9e764c5b7be38e429df6054568';
-      adRef.current.appendChild(container);
     }
-  }, []);
+  }, [loaded, containerId]);
 
   return (
-    <div className="ad-native w-full" data-testid="native-ad">
+    <div className="ad-native w-full" data-testid={`native-ad-${adId}`}>
       <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wide">Sponsored</p>
-      <div ref={adRef} className="min-h-[200px]" />
+      <div ref={adRef} className="min-h-[250px]" />
     </div>
   );
 };
