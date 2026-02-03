@@ -148,13 +148,13 @@ const CountdownPage = () => {
       setCountdown((prev) => {
         const newValue = prev - 1;
         
-        // After 5 seconds (countdown = 10), show notice
-        if (newValue === 10 && !popunderTriggered) {
+        // After 5 seconds (countdown = 18), show notice
+        if (newValue === 18 && !popunderTriggered) {
           setPopunderTriggered(true);
           setShowPopunderNotice(true);
           triggerPopunder();
           
-          // After 3 seconds notice, show interstitial ad for 7 seconds
+          // After 3 seconds notice, show interstitial ad for 15 seconds
           setTimeout(() => {
             setShowPopunderNotice(false);
             setShowInterstitialAd(true);
