@@ -265,11 +265,11 @@ const CountdownPage = () => {
           </div>
 
           {/* Main Ad Content Area */}
-          <div className="flex-1 flex flex-col items-center justify-center p-6 overflow-auto">
-            <div className="w-full max-w-4xl space-y-6">
-              {/* Banner Ad */}
-              <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto bg-muted/20 rounded-lg flex items-center justify-center">
-                <BannerAdContainer />
+          <div className="flex-1 flex flex-col items-center justify-center p-4 overflow-auto">
+            <div className="w-full max-w-4xl space-y-4">
+              {/* Top Banner Ad */}
+              <div className="bg-muted/20 rounded-lg p-2">
+                <BannerAdContainer adId="interstitial-top" />
               </div>
 
               {/* Sponsored Content Label */}
@@ -279,14 +279,24 @@ const CountdownPage = () => {
                 </span>
               </div>
 
-              {/* Native Ad */}
-              <div className="bg-card/50 border border-border rounded-xl p-6">
-                <NativeAdContainer />
+              {/* Native Ad - Main Content */}
+              <div className="bg-card/50 border border-border rounded-xl p-4">
+                <NativeAdContainer adId="interstitial-native" />
               </div>
 
-              {/* Additional Banner */}
-              <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto bg-muted/20 rounded-lg flex items-center justify-center">
-                <BannerAdContainer />
+              {/* Middle Banner Ad */}
+              <div className="bg-muted/20 rounded-lg p-2">
+                <BannerAdContainer adId="interstitial-middle" />
+              </div>
+
+              {/* Second Native Ad */}
+              <div className="bg-card/50 border border-border rounded-xl p-4">
+                <NativeAdContainer adId="interstitial-native-2" />
+              </div>
+
+              {/* Bottom Banner Ad */}
+              <div className="bg-muted/20 rounded-lg p-2">
+                <BannerAdContainer adId="interstitial-bottom" />
               </div>
             </div>
           </div>
