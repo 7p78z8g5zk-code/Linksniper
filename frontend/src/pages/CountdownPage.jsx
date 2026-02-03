@@ -145,10 +145,11 @@ const CountdownPage = () => {
       setCountdown((prev) => {
         const newValue = prev - 1;
         
-        // Phase logic: seconds 1-5 show banner ads, 6-15 trigger popunder
-        if (newValue <= 10 && !popunderTriggered) {
+        // After 5 seconds (countdown = 10), trigger popunder
+        if (newValue === 10 && !popunderTriggered) {
           setPopunderTriggered(true);
-          injectPopunderAd();
+          triggerPopunder();
+          console.log('Popunder triggered at 5 seconds');
         }
         
         if (newValue <= 0) {
