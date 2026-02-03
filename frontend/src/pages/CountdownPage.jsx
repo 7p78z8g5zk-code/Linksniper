@@ -36,8 +36,12 @@ const BannerAdContainer = ({ adId }) => {
   }, [loaded]);
 
   return (
-    <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto" data-testid={`banner-ad-${adId}`}>
-      <div ref={adRef} className="flex items-center justify-center min-h-[90px]" />
+    <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto bg-gradient-to-r from-muted/30 via-muted/50 to-muted/30 rounded-lg border border-border/50" data-testid={`banner-ad-${adId}`}>
+      <div ref={adRef} className="flex items-center justify-center min-h-[90px]">
+        {!loaded && (
+          <div className="text-xs text-muted-foreground animate-pulse">Loading Ad...</div>
+        )}
+      </div>
     </div>
   );
 };
@@ -67,7 +71,11 @@ const NativeAdContainer = ({ adId }) => {
   return (
     <div className="ad-native w-full" data-testid={`native-ad-${adId}`}>
       <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wide">Sponsored</p>
-      <div ref={adRef} className="min-h-[250px]" />
+      <div ref={adRef} className="min-h-[200px] bg-gradient-to-br from-muted/20 to-muted/40 rounded-lg border border-border/30 flex items-center justify-center">
+        {!loaded && (
+          <div className="text-sm text-muted-foreground animate-pulse">Loading Sponsored Content...</div>
+        )}
+      </div>
     </div>
   );
 };
