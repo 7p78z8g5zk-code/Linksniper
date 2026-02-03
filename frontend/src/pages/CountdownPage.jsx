@@ -108,6 +108,8 @@ const CountdownPage = () => {
   const [showBannerAds, setShowBannerAds] = useState(true);
   const [popunderTriggered, setPopunderTriggered] = useState(false);
   const [showPopunderNotice, setShowPopunderNotice] = useState(false);
+  const [showInterstitialAd, setShowInterstitialAd] = useState(false);
+  const [interstitialCountdown, setInterstitialCountdown] = useState(7);
   const clickRecorded = useRef(false);
 
   // Fetch link info
@@ -146,15 +148,17 @@ const CountdownPage = () => {
       setCountdown((prev) => {
         const newValue = prev - 1;
         
-        // After 5 seconds (countdown = 10), trigger popunder
+        // After 5 seconds (countdown = 10), show notice
         if (newValue === 10 && !popunderTriggered) {
           setPopunderTriggered(true);
           setShowPopunderNotice(true);
           triggerPopunder();
-          console.log('Popunder triggered at 5 seconds');
           
-          // Hide notice after 3 seconds
-          setTimeout(() => setShowPopunderNotice(false), 3000);
+          // After 3 seconds notice, show interstitial ad for 7 seconds
+          setTimeout(() => {
+            setShowPopunderNotice(false);
+            setShowInterstitialAd(true);
+          }, 3000);
         }
         
         if (newValue <= 0) {
@@ -168,6 +172,23 @@ const CountdownPage = () => {
 
     return () => clearInterval(timer);
   }, [linkInfo, popunderTriggered]);
+
+  // Interstitial ad countdown (7 seconds)
+  useEffect(() => {
+    if (!showInterstitialAd || interstitialCountdown <= 0) return;
+
+    const timer = setInterval(() => {
+      setInterstitialCountdown((prev) => {
+        if (prev <= 1) {
+          setShowInterstitialAd(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [showInterstitialAd, interstitialCountdown]);
 
   // Loading state
   if (loading) {
