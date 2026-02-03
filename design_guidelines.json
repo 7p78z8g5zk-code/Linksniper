@@ -1,0 +1,153 @@
+{
+  "identity": {
+    "persona": "E1",
+    "archetype": "Electric & Neon (Future, Speed, Disruption)",
+    "vibe": "Cyber-secure, fast, void-like depth with neon pulses"
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["600", "700", "800"],
+      "usage": "Headings, Hero text, Big numbers",
+      "letterSpacing": "tracking-tight"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Paragraphs, UI labels, Input text",
+      "letterSpacing": "tracking-normal"
+    },
+    "mono": {
+      "family": "JetBrains Mono, monospace",
+      "usage": "Code snippets, API keys, Analytics data values"
+    },
+    "installation": "Import via Google Fonts in index.css: @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;700;900&display=swap');"
+  },
+  "colors": {
+    "palette": {
+      "background": "240 10% 3.9%",
+      "foreground": "0 0% 98%",
+      "card": "240 10% 3.9%",
+      "card_foreground": "0 0% 98%",
+      "popover": "240 10% 3.9%",
+      "popover_foreground": "0 0% 98%",
+      "primary": "190 100% 50%",
+      "primary_foreground": "240 5.9% 10%",
+      "secondary": "270 50% 40%",
+      "secondary_foreground": "0 0% 98%",
+      "muted": "240 3.7% 15.9%",
+      "muted_foreground": "240 5% 64.9%",
+      "accent": "240 3.7% 15.9%",
+      "accent_foreground": "0 0% 98%",
+      "destructive": "0 62.8% 30.6%",
+      "destructive_foreground": "0 0% 98%",
+      "border": "240 3.7% 15.9%",
+      "input": "240 3.7% 15.9%",
+      "ring": "190 100% 50%"
+    },
+    "semantic": {
+      "brand_glow": "0 0 20px rgba(6, 182, 212, 0.5)",
+      "error_glow": "0 0 20px rgba(239, 68, 68, 0.5)",
+      "success_glow": "0 0 20px rgba(34, 197, 94, 0.5)"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "class": "bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl",
+      "usage": "Dashboard cards, Floating nav, Modal overlays"
+    },
+    "tracing_beam": {
+      "description": "A glowing gradient line that travels around the container edge.",
+      "implementation": "Use Framer Motion to animate a border gradient or SVG path.",
+      "usage": "Countdown Timer Box, Premium Feature Cards"
+    },
+    "neon_borders": {
+      "class": "border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.15)]",
+      "usage": "Active inputs, Primary buttons"
+    }
+  },
+  "layout_strategies": {
+    "landing_page": {
+      "grid": "Mode A: The Tetris Grid",
+      "classes": "grid grid-cols-1 md:grid-cols-12 gap-8 p-4 md:p-12",
+      "hero_section": "col-span-full min-h-[80vh] flex items-center justify-center relative overflow-hidden"
+    },
+    "dashboard": {
+      "grid": "Mode B: High Density Grid",
+      "classes": "grid grid-cols-1 md:grid-cols-4 gap-6 p-6",
+      "sidebar": "Fixed left (desktop) or Sheet (mobile)",
+      "main_content": "flex-1 overflow-y-auto"
+    },
+    "redirect_page": {
+      "structure": "Single Column, Centered Focus",
+      "classes": "max-w-2xl mx-auto min-h-screen flex flex-col items-center justify-center p-6 space-y-8",
+      "ad_placements": "Native ads integrated as 'Sponsored Links' cards with distinct but harmonious styling"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300 font-bold tracking-wide uppercase text-sm py-6 px-8 rounded-none skew-x-[-10deg]",
+      "secondary": "bg-secondary/20 text-white border border-secondary/50 hover:bg-secondary/40 transition-all duration-300 rounded-none skew-x-[-10deg]"
+    },
+    "cards": {
+      "style": "bg-card text-card-foreground border-border shadow-sm rounded-xl overflow-hidden relative group",
+      "hover": "hover:border-primary/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all duration-500"
+    },
+    "inputs": {
+      "style": "bg-background/50 border-input focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all duration-300 h-12 text-lg"
+    }
+  },
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1762279389042-9439bfb6c155?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Abstract neon digital landscape",
+      "usage": "Hero section background with overlay"
+    },
+    "auth_background": {
+      "url": "https://images.unsplash.com/photo-1762278804798-dd7e493db051?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Abstract purple lines",
+      "usage": "Split screen login page background"
+    },
+    "security_feature": {
+      "url": "https://images.unsplash.com/photo-1660836814985-8523a0d713b5?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Digital security lock concept",
+      "usage": "Features section - Security/Anti-fraud card"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "transitions": {
+      "page_load": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "transition": { "duration": 0.5, "ease": "easeOut" }
+      },
+      "hover_lift": {
+        "whileHover": { "y": -5 },
+        "transition": { "duration": 0.2 }
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. THEME SETUP: Update 'src/index.css' with the provided HSL color variables immediately. Ensure 'dark' class is applied to the root or html element by default.",
+    "2. FONT SETUP: Add the Google Fonts import to the top of 'src/index.css'.",
+    "3. SHADCN CUSTOMIZATION: When installing shadcn components, override the default 'radius' to '0.5rem' or '0' depending on the component (Buttons are sharp/skewed, Cards are rounded).",
+    "4. COUNTDOWN PAGE: This is the money maker. It MUST be fast. Use a simple 'useEffect' timer. The 'Tracing Beam' effect around the timer box is mandatory to keep user focus.",
+    "5. AD INTEGRATION: Create a dedicated 'AdContainer' component. It should handle the loading state (skeleton) and the final ad display. Do not block the main thread.",
+    "6. MOBILE FIRST: The dashboard sidebar must be a Drawer/Sheet on mobile. The tables must be horizontally scrollable or stacked cards on mobile.",
+    "7. TESTIDS: Every interactive element (buttons, inputs, links) MUST have a 'data-testid' attribute (e.g., 'login-submit-btn', 'shorten-link-input')."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms.",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER use AI assistant Emoji characters for icons.",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Use 'sonner' for toasts."
+  ]
+}
