@@ -352,12 +352,12 @@ const CountdownPage = () => {
               <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-primary transition-all duration-1000 ease-linear"
-                  style={{ width: `${((15 - countdown) / 15) * 100}%` }}
+                  style={{ width: `${((23 - countdown) / 23) * 100}%` }}
                   data-testid="countdown-progress"
                 />
               </div>
 
-              {/* Skip Button (appears after 10 seconds) */}
+              {/* Skip Button (appears in last 5 seconds) */}
               {countdown <= 5 && (
                 <Button
                   onClick={() => window.location.href = linkInfo?.original_url}
