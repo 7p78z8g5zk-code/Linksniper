@@ -107,6 +107,7 @@ const CountdownPage = () => {
   const [loading, setLoading] = useState(true);
   const [showBannerAds, setShowBannerAds] = useState(true);
   const [popunderTriggered, setPopunderTriggered] = useState(false);
+  const [showPopunderNotice, setShowPopunderNotice] = useState(false);
   const clickRecorded = useRef(false);
 
   // Fetch link info
