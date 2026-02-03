@@ -1,0 +1,280 @@
+import { useState, useEffect, useRef } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Link2, Shield, AlertCircle, ExternalLink } from 'lucide-react';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+// Ad Container Component
+const BannerAdContainer = () => {
+  const adRef = useRef(null);
+  
+  useEffect(() => {
+    // Inject Adsterra Banner Ad
+    if (adRef.current) {
+      const script1 = document.createElement('script');
+      script1.innerHTML = `
+        atOptions = {
+          'key' : '46995a2c6bdfe37dbbd30739753e6067',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      `;
+      adRef.current.appendChild(script1);
+      
+      const script2 = document.createElement('script');
+      script2.src = 'https://www.highperformanceformat.com/46995a2c6bdfe37dbbd30739753e6067/invoke.js';
+      script2.async = true;
+      adRef.current.appendChild(script2);
+    }
+  }, []);
+
+  return (
+    <div className="ad-container w-full max-w-[728px] min-h-[90px] mx-auto" data-testid="banner-ad">
+      <div ref={adRef} className="flex items-center justify-center min-h-[90px]" />
+    </div>
+  );
+};
+
+// Native Ad Container
+const NativeAdContainer = () => {
+  const adRef = useRef(null);
+  
+  useEffect(() => {
+    // Inject Adsterra Native Ad
+    if (adRef.current && !adRef.current.hasChildNodes()) {
+      const script = document.createElement('script');
+      script.src = 'https://pl28598294.effectivegatecpm.com/de33dc9e764c5b7be38e429df6054568/invoke.js';
+      script.async = true;
+      script.setAttribute('data-cfasync', 'false');
+      adRef.current.appendChild(script);
+      
+      const container = document.createElement('div');
+      container.id = 'container-de33dc9e764c5b7be38e429df6054568';
+      adRef.current.appendChild(container);
+    }
+  }, []);
+
+  return (
+    <div className="ad-native w-full" data-testid="native-ad">
+      <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wide">Sponsored</p>
+      <div ref={adRef} className="min-h-[200px]" />
+    </div>
+  );
+};
+
+// Popunder Ad Injector
+const injectPopunderAd = () => {
+  // Only inject once
+  if (document.getElementById('adsterra-popunder')) return;
+  
+  const script = document.createElement('script');
+  script.id = 'adsterra-popunder';
+  script.src = 'https://pl28621835.effectivegatecpm.com/b6/3e/45/b63e45dc0123b370f274a67855e4402d.js';
+  script.async = true;
+  document.body.appendChild(script);
+};
+
+const CountdownPage = () => {
+  const { shortCode } = useParams();
+  const navigate = useNavigate();
+  const [countdown, setCountdown] = useState(15);
+  const [linkInfo, setLinkInfo] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [showBannerAds, setShowBannerAds] = useState(true);
+  const [popunderTriggered, setPopunderTriggered] = useState(false);
+  const clickRecorded = useRef(false);
+
+  // Fetch link info
+  useEffect(() => {
+    const fetchLinkInfo = async () => {
+      try {
+        const response = await axios.get(`${API}/r/${shortCode}`);
+        setLinkInfo(response.data);
+        
+        // Record the click
+        if (!clickRecorded.current) {
+          clickRecorded.current = true;
+          await axios.post(`${API}/r/${shortCode}/click`);
+        }
+      } catch (err) {
+        if (err.response?.status === 404) {
+          setError('Link not found');
+        } else if (err.response?.status === 410) {
+          setError('This link is no longer active');
+        } else {
+          setError('Failed to load link');
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLinkInfo();
+  }, [shortCode]);
+
+  // Countdown timer
+  useEffect(() => {
+    if (!linkInfo || countdown <= 0) return;
+
+    const timer = setInterval(() => {
+      setCountdown((prev) => {
+        const newValue = prev - 1;
+        
+        // Phase logic: seconds 1-5 show banner ads, 6-15 trigger popunder
+        if (newValue <= 10 && !popunderTriggered) {
+          setPopunderTriggered(true);
+          injectPopunderAd();
+        }
+        
+        if (newValue <= 0) {
+          // Redirect to original URL
+          window.location.href = linkInfo.original_url;
+        }
+        
+        return newValue;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [linkInfo, popunderTriggered]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 rounded-full border-4 border-primary/30 border-t-primary animate-spin mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <Card className="max-w-md w-full bg-card border-border">
+          <CardContent className="p-8 text-center">
+            <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
+              <AlertCircle className="w-8 h-8 text-destructive" />
+            </div>
+            <h1 className="text-2xl font-bold text-foreground mb-2">{error}</h1>
+            <p className="text-muted-foreground mb-6">
+              The link you're trying to access is not available.
+            </p>
+            <Button onClick={() => navigate('/')} className="bg-primary hover:bg-primary/90 text-primary-foreground" data-testid="go-home-btn">
+              Go Home
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Header */}
+      <header className="glass py-4 px-6">
+        <div className="max-w-4xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+              <Link2 className="w-4 h-4 text-primary" />
+            </div>
+            <span className="font-bold text-foreground">ShortNWait</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Shield className="w-4 h-4" />
+            <span>Secure Redirect</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 flex flex-col items-center justify-center p-6">
+        <div className="max-w-2xl w-full space-y-8">
+          {/* Banner Ad (seconds 1-5) */}
+          {showBannerAds && countdown > 10 && (
+            <BannerAdContainer />
+          )}
+
+          {/* Countdown Box with Tracing Beam Effect */}
+          <Card className="relative bg-card border-border overflow-hidden" data-testid="countdown-container">
+            {/* Tracing beam border animation */}
+            <div className="absolute inset-0 p-[1px] rounded-xl overflow-hidden">
+              <div className="absolute inset-0 tracing-beam opacity-50" />
+            </div>
+            
+            <CardContent className="relative p-8 sm:p-12 text-center bg-card m-[1px] rounded-xl">
+              <p className="text-sm text-muted-foreground uppercase tracking-wide mb-4">
+                You will be redirected in
+              </p>
+              
+              {/* Countdown Number */}
+              <div className="relative mb-6">
+                <div className="countdown-number pulse-glow inline-block" data-testid="countdown-number">
+                  {countdown}
+                </div>
+                <p className="text-lg text-muted-foreground mt-2">seconds</p>
+              </div>
+
+              {/* Destination Info */}
+              <div className="bg-muted/30 rounded-lg p-4 mb-6">
+                <p className="text-sm text-muted-foreground mb-1">Destination:</p>
+                <p className="text-foreground font-medium truncate" data-testid="destination-url">
+                  {linkInfo?.title || linkInfo?.original_url}
+                </p>
+              </div>
+
+              {/* Progress Bar */}
+              <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-primary transition-all duration-1000 ease-linear"
+                  style={{ width: `${((15 - countdown) / 15) * 100}%` }}
+                  data-testid="countdown-progress"
+                />
+              </div>
+
+              {/* Skip Button (appears after 10 seconds) */}
+              {countdown <= 5 && (
+                <Button
+                  onClick={() => window.location.href = linkInfo?.original_url}
+                  className="mt-6 bg-primary hover:bg-primary/90 text-primary-foreground neon-glow"
+                  data-testid="skip-btn"
+                >
+                  <span className="flex items-center gap-2">
+                    Continue to Site <ExternalLink className="w-4 h-4" />
+                  </span>
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Native Ads (always visible) */}
+          <NativeAdContainer />
+
+          {/* Additional Banner Ad */}
+          {countdown <= 10 && (
+            <BannerAdContainer />
+          )}
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="py-4 px-6 border-t border-border text-center">
+        <p className="text-xs text-muted-foreground">
+          Powered by ShortNWait - Secure Link Monetization
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default CountdownPage;
