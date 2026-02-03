@@ -101,7 +101,7 @@ const triggerPopunder = () => {
 const CountdownPage = () => {
   const { shortCode } = useParams();
   const navigate = useNavigate();
-  const [countdown, setCountdown] = useState(15);
+  const [countdown, setCountdown] = useState(23);
   const [linkInfo, setLinkInfo] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -109,7 +109,7 @@ const CountdownPage = () => {
   const [popunderTriggered, setPopunderTriggered] = useState(false);
   const [showPopunderNotice, setShowPopunderNotice] = useState(false);
   const [showInterstitialAd, setShowInterstitialAd] = useState(false);
-  const [interstitialCountdown, setInterstitialCountdown] = useState(7);
+  const [interstitialCountdown, setInterstitialCountdown] = useState(15);
   const clickRecorded = useRef(false);
 
   // Fetch link info
