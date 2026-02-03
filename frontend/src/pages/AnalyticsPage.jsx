@@ -107,21 +107,21 @@ const AnalyticsPage = () => {
             <div className="flex items-center gap-3 p-4 rounded-lg bg-muted/30">
               <Monitor className="w-8 h-8 text-primary" />
               <div>
-                <p className="text-xl font-bold text-foreground">{stats.device_stats.desktop || 0}</p>
+                <p className="text-xl font-bold text-foreground">{stats.device_stats?.desktop ?? 0}</p>
                 <p className="text-sm text-muted-foreground">Desktop</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-4 rounded-lg bg-muted/30">
               <Smartphone className="w-8 h-8 text-green-500" />
               <div>
-                <p className="text-xl font-bold text-foreground">{stats.device_stats.mobile || 0}</p>
+                <p className="text-xl font-bold text-foreground">{stats.device_stats?.mobile ?? 0}</p>
                 <p className="text-sm text-muted-foreground">Mobile</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-4 rounded-lg bg-muted/30">
               <Tablet className="w-8 h-8 text-blue-500" />
               <div>
-                <p className="text-xl font-bold text-foreground">{stats.device_stats.tablet || 0}</p>
+                <p className="text-xl font-bold text-foreground">{stats.device_stats?.tablet ?? 0}</p>
                 <p className="text-sm text-muted-foreground">Tablet</p>
               </div>
             </div>
