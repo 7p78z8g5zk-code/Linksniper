@@ -376,7 +376,7 @@ const CountdownPage = () => {
           <NativeAdContainer />
 
           {/* Additional Banner Ad */}
-          {countdown <= 10 && (
+          {countdown <= 18 && (
             <BannerAdContainer />
           )}
         </div>
